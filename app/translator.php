@@ -76,8 +76,27 @@ TXT;
      * $force: [owner => [key => true]] fields to re-translate even if locked (the "re-translate" button).
      * Returns number of fields translated, or -1 if no API key is set.
      */
+    /** When an English value is emptied, drop its automatic translations so the field disappears in every language. Hand-edited ones stay (shown as stale). */
+    private static function clearEmptied(array $owners): void
+    {
+        foreach ($owners as $owner) {
+            foreach (schema_fields_for($owner) as $fd) {
+                if (!field_translatable($fd) || Content::get($owner, $fd['key'], 'en') !== '') {
+                    continue;
+                }
+                foreach (['ru', 'tr'] as $lang) {
+                    $row = Content::row($owner, $fd['key'], $lang);
+                    if ($row && !$row['locked'] && (string)$row['value'] !== '') {
+                        Content::set($owner, $fd['key'], $lang, '', 0, '');
+                    }
+                }
+            }
+        }
+    }
+
     public static function sync(array $owners, array $force = []): int
     {
+        self::clearEmptied($owners);
         if (!AI::available()) {
             return -1;
         }

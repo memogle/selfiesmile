@@ -78,7 +78,7 @@ final class Content
         $tr = self::row($owner, $key, $lang);
         $enVal = (string)($en['value'] ?? '');
         if ($enVal === '') {
-            return 'ok';
+            return ($tr && $tr['locked'] && (string)$tr['value'] !== '') ? 'stale' : 'ok';
         }
         if (!$tr || (string)$tr['value'] === '') {
             return 'missing';

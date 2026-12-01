@@ -1,6 +1,6 @@
 # Selfie Smile Dental Clinic web sitesi
 
-Onaylanan prototip 5'in tasarımıyla yapılmış gerçek site: PHP 8 + MySQL, Hostinger için hazır.
+Onaylanan prototip 5'in tasarımıyla yapılmış gerçek site: PHP 8.2+ + MySQL, Hostinger için hazır.
 Üç dil (İngilizce, Rusça, Türkçe) ve her yazının, görselin ve listenin düzenlenebildiği bir admin paneli var.
 
 ## Sayfalar
@@ -28,7 +28,7 @@ Rusça için `/ru/...`, Türkçe için `/tr/...`. Ana adres (`/`) İngilizceye y
 
 ## Hostinger'a kurulum
 
-1. **PHP sürümü:** hPanel > Gelişmiş > PHP Yapılandırması > PHP 8.1 veya üstü seç.
+1. **PHP sürümü:** hPanel > Gelişmiş > PHP Yapılandırması > PHP 8.2 veya üstü seç (8.1 çalışmaz).
 2. **Veritabanı:** hPanel > Veritabanları > MySQL Veritabanları. Yeni bir veritabanı ve kullanıcı oluştur; veritabanı adını, kullanıcı adını ve şifreyi not al.
 3. **Dosyalar:** iki yol var.
    - **Git ile (önerilen):** hPanel > Gelişmiş > Git. Depo: `git@github.com:memogle/selfiesmile.git`, dal: `main`, klasör: boş `public_html`. Depo özel olduğu için Hostinger bir SSH anahtarı gösterir; onu GitHub'da depo > Settings > Deploy keys bölümüne ekle. Sonradan yapılan değişiklikler "Deploy" butonuyla siteye gelir.
