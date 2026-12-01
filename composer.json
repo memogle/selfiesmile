@@ -1,0 +1,6 @@
+{
+    "require": {
+        "anthropic-ai/sdk": "^1.16",
+        "guzzlehttp/guzzle": "^8.6"
+    }
+}
