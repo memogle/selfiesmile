@@ -30,7 +30,7 @@ $withIncl = $withIncl ?? true;
           <?php endforeach; ?>
         </ul>
       </div>
-      <div class="incl-img"><img src="<?= e(media(hp('incl_img'))) ?>" alt="Selfie Smile VIP transfer van" width="1100" height="468" loading="lazy"></div>
+      <div class="incl-img"><img src="<?= e(media(hp('incl_img'))) ?>"<?= edimg('page:home', 'incl_img') ?> alt="Selfie Smile VIP transfer van" width="1100" height="468" loading="lazy"></div>
     </div>
     <?php endif; ?>
   </div>

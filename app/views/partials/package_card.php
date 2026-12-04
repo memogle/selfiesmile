@@ -4,7 +4,7 @@
   <div class="badge"><?= icon($it->raw('icon') ?: 'tooth') ?></div>
   <h3><a href="<?= e(url('packages/' . $it->raw('slug'))) ?>"><?= e($it->get('title')) ?></a></h3>
   <p class="sub"><?= e($it->get('sub')) ?></p>
-  <div class="price"><b><?= e($it->raw('price')) ?></b><small><?= e(t('lbl_all_inclusive')) ?></small></div>
+  <div class="price"><b><?= e($it->shown('price')) ?></b><small><?= e(t('lbl_all_inclusive')) ?></small></div>
   <ul>
     <?php foreach ($it->lines('features') as $li): ?><li><?= icon('check') ?><?= e($li) ?></li><?php endforeach; ?>
   </ul>

@@ -89,16 +89,34 @@ function icon(string $name): string
 
 function text_lines(string $s): array
 {
-    return array_values(array_filter(array_map('trim', preg_split('/\r?\n/', $s)), fn($l) => $l !== ''));
+    [$pre, $s, $post] = split_mark($s);
+    $out = array_values(array_filter(array_map('trim', preg_split('/\r?\n/', $s)), fn($l) => $l !== ''));
+    return array_map(fn($l) => $pre . $l . $post, $out);
+}
+
+/** Separates an edit marker from a whole value: [start marker, inner text, end marker]. */
+function split_mark(string $s): array
+{
+    if (preg_match('/^(\x{E000}\d+\x{E001})(.*)(\x{E002})$/su', $s, $m)) {
+        return [$m[1], $m[2], $m[3]];
+    }
+    return ['', $s, ''];
+}
+
+/** Removes edit markers (for values used in logic, not shown as text). */
+function plain(string $s): string
+{
+    return preg_replace('/\x{E000}\d+\x{E001}|\x{E002}/u', '', $s);
 }
 
 /** Paragraphs separated by blank lines -> <p> tags (escaped). */
 function paras(string $s, string $class = ''): string
 {
+    [$pre, $s, $post] = split_mark($s);
     $out = '';
     foreach (preg_split('/\R\s*\R/', trim($s)) as $p) {
         if (trim($p) !== '') {
-            $out .= '<p' . ($class ? ' class="' . e($class) . '"' : '') . '>' . nl2br(e(trim($p))) . '</p>';
+            $out .= '<p' . ($class ? ' class="' . e($class) . '"' : '') . '>' . $pre . nl2br(e(trim($p))) . $post . '</p>';
         }
     }
     return $out;

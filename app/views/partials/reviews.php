@@ -8,7 +8,7 @@
     </div>
     <div class="rv-track" id="rvTrack" data-dots>
       <?php foreach ($revs as $r): $name = $r->get('name'); ?>
-      <article class="rv"><div class="who"><span class="av"><?= e(mb_strtoupper(mb_substr($name, 0, 1))) ?></span><div><b><?= e($name) ?></b><small><?= e($r->get('country')) ?></small></div></div><span class="stars">★★★★★</span><p><?= e($r->get('text')) ?></p><span class="src"><?= e(t('lbl_google_review')) ?></span></article>
+      <article class="rv"><div class="who"><span class="av"><?= e(mb_strtoupper(mb_substr(plain($name), 0, 1))) ?></span><div><b><?= e($name) ?></b><small><?= e($r->get('country')) ?></small></div></div><span class="stars">★★★★★</span><p><?= e($r->get('text')) ?></p><span class="src"><?= e(t('lbl_google_review')) ?></span></article>
       <?php endforeach; ?>
     </div>
     <div class="rv-nav">

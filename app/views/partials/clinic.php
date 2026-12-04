@@ -13,7 +13,7 @@
     </div>
     <div class="gallery">
       <?php foreach (array_slice($photos, 0, $limit) as $p): ?>
-      <div class="media"><img src="<?= e(media($p->raw('image'))) ?>" alt="<?= e($p->get('alt')) ?>" loading="lazy"></div>
+      <div class="media"><img src="<?= e(media($p->raw('image'))) ?>"<?= edimg($p->owner(), 'image') ?> alt="<?= e($p->get('alt')) ?>" loading="lazy"></div>
       <?php endforeach; ?>
     </div>
   </div>

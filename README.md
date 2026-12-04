@@ -18,6 +18,14 @@ Onaylanan prototip 5'in tasarımıyla yapılmış gerçek site: PHP 8.2+ + MySQL
 
 Rusça için `/ru/...`, Türkçe için `/tr/...`. Ana adres (`/`) İngilizceye yönlenir.
 
+## Siteyi düzenleme
+
+- `/admin` adresinden giriş yapınca site **düzenleme modunda** açılır. Değiştirilebilen her yazının etrafında ince bir çerçeve olur.
+- Bir yazıya tıkla, açılan kutuda değiştir, "Tamam"a bas. Fotoğrafa tıklayıp "Yeni fotoğraf seç" ile değiştir. Bitince en üstteki yeşil **Kaydet** butonuna bas.
+- Üst çubuktaki **Sayfalar** menüsüyle sayfalar arasında gez. **Listeler** menüsünden tedavi, paket, ekip, yorum vb. ekleyip silebilir, sıralayabilirsin.
+- "⋯" menüsünde: çerçevesiz önizleme, Ayarlar (telefon, WhatsApp, Claude API anahtarı), menü ve WhatsApp mesajları, gelişmiş panel ve çıkış.
+- Düzenleme İngilizce sayfada yapılır; Rusça ve Türkçe kaydedince otomatik çevrilir.
+
 ## Diller nasıl çalışıyor
 
 - Admin'de her şeyi **sadece İngilizce** yazarsın. Kaydettiğinde Rusça ve Türkçe **Claude** ile otomatik çevrilir.
@@ -35,7 +43,7 @@ Rusça için `/ru/...`, Türkçe için `/tr/...`. Ana adres (`/`) İngilizceye y
    - **Elle:** GitHub'da Code > Download ZIP, sonra Hostinger Dosya Yöneticisi ile `public_html` içine yükleyip aç.
 4. Tarayıcıda `siteadresin.com/install.php` adresini aç. Veritabanı bilgilerini ve admin kullanıcı adı/şifresini gir, "Kur"a bas.
 5. Kurulum bitince `install.php` dosyasını Dosya Yöneticisi'nden sil.
-6. `siteadresin.com/admin` ile giriş yap.
+6. `siteadresin.com/admin` ile giriş yap; site düzenleme modunda açılır.
 7. **Otomatik çeviri için:** console.anthropic.com adresinden bir API anahtarı oluştur, admin > Ayarlar > "Claude API anahtarı" alanına yapıştırıp kaydet. Sonra Panel'de "Eksik çevirileri şimdi tamamla"ya bas.
 
 ### Videolar ve büyük dosyalar
@@ -46,6 +54,7 @@ Hosting'in yükleme limiti (genelde 128 MB) videolar için yetmezse, videoyu Dos
 
 - `index.php` tüm sayfaları yönlendirir; görünümler `app/views/` içinde. Tasarım dosyası `assets/css/site.css` prototip 5'in CSS'inin birebir aynısıdır; yeni sayfalar için eklemeler `assets/css/pages.css` içinde.
 - Düzenlenebilir her alan `app/schema.php` içinde tanımlı. Oraya eklenen bir alan admin'de otomatik olarak görünür.
+- Sitede düzenleme: `app/inline.php` (giriş yapmış admin için yazıları tıklanabilir yapar), `assets/js/edit.js`, `assets/css/edit.css`. Fotoğraflar görünümlerde `edimg()` ile işaretlenir. Kaydetme admin'deki `inline_save` ile panelin aynı kaydetme kodunu kullanır.
 - Başlangıç içeriği `app/seed.php` (prototip 5'teki metinler).
 - Çeviri `app/translator.php`, Claude bağlantısı `app/ai.php` (resmi Anthropic PHP SDK). Varsayılan model `claude-opus-5-5`; Ayarlar'dan değiştirilebilir. İleride başka yapay zeka özellikleri `AI::text()` / `AI::json()` ile eklenebilir.
 - `vendor/` klasörü depoya dahil edildi, böylece sunucuda Composer çalıştırmak gerekmez.

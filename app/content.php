@@ -12,6 +12,11 @@ final class Content
 {
     private static array $cache = [];
     public static string $lang = 'en';
+    /** On-page editing: when on, values shown on the page carry invisible markers (see app/inline.php). */
+    public static bool $edit = false;
+    /** id => [owner, key] of every marked value on the page */
+    public static array $marks = [];
+    private static array $markIds = [];
 
     private static function load(string $owner): array
     {
@@ -38,6 +43,9 @@ final class Content
     /** Value in the current language, falling back to English. */
     public static function get(string $owner, string $key, ?string $lang = null): string
     {
+        if ($lang === null && self::$edit) {
+            return self::mark($owner, $key, self::get($owner, $key, self::$lang));
+        }
         $lang ??= self::$lang;
         $m = self::load($owner);
         $v = $m[$key][$lang]['value'] ?? '';
@@ -45,6 +53,20 @@ final class Content
             $v = $m[$key]['en']['value'] ?? '';
         }
         return (string)$v;
+    }
+
+    /** Wraps a shown value in invisible markers so the page can make it clickable. Empty values stay empty. */
+    public static function mark(string $owner, string $key, string $v): string
+    {
+        if (!self::$edit || $v === '') {
+            return $v;
+        }
+        $k = $owner . '|' . $key;
+        if (!isset(self::$markIds[$k])) {
+            self::$markIds[$k] = count(self::$marks);
+            self::$marks[] = [$owner, $key];
+        }
+        return "\u{E000}" . self::$markIds[$k] . "\u{E001}" . $v . "\u{E002}";
     }
 
     public static function row(string $owner, string $key, string $lang): ?array
@@ -141,6 +163,12 @@ final class Item
     public function raw(string $key): string
     {
         return Content::get($this->owner(), $key, 'en');
+    }
+
+    /** A language-independent value (price, etc.) shown on the page: clickable in edit mode. */
+    public function shown(string $key): string
+    {
+        return Content::mark($this->owner(), $key, $this->raw($key));
     }
 
     public function lines(string $key): array

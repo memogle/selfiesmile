@@ -28,7 +28,8 @@ if (!$user) {
         if ($row && password_verify((string)($_POST['password'] ?? ''), $row['pass_hash'])) {
             session_regenerate_id(true);
             $_SESSION['uid'] = (int)$row['id'];
-            redirect(admin_url());
+            // straight to the site, where texts and photos are changed by clicking them
+            redirect(url('', 'en'));
         }
         sleep(2);
         $err = 'Kullanıcı adı veya şifre hatalı.';
@@ -56,6 +57,56 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
     $act = $_POST['act'] ?? '';
     set_time_limit(300);
+
+    if ($act === 'inline_save') {
+        // Changes made on the site itself (edit mode): f[owner][key] = text, file[owner][key] = new photo.
+        header('Content-Type: application/json; charset=utf-8');
+        $texts = is_array($_POST['f'] ?? null) ? $_POST['f'] : [];
+        $files = $_FILES['file'] ?? ['name' => []];
+        $owners = array_unique(array_merge(array_keys($texts), array_keys($files['name'] ?? [])));
+        $msgs = [];
+        foreach ($owners as $owner) {
+            $owner = (string)$owner;
+            if ($owner === 'settings') {
+                continue;
+            }
+            $byKey = array_column(schema_fields_for($owner), null, 'key');
+            $post = [];
+            $use = [];
+            foreach ((array)($texts[$owner] ?? []) as $k => $v) {
+                $fd = $byKey[$k] ?? null;
+                if ($fd && in_array($fd['type'], ['text', 'textarea', 'lines'], true) && is_string($v)) {
+                    $post[$k] = ['en' => $v];
+                    $use[$k] = $fd;
+                }
+            }
+            $_FILES['file_f'] = ['error' => [], 'tmp_name' => [], 'name' => [], 'size' => []];
+            foreach ((array)($files['name'][$owner] ?? []) as $k => $nm) {
+                $fd = $byKey[$k] ?? null;
+                if ($fd && $fd['type'] === 'image') {
+                    foreach (['error', 'tmp_name', 'name', 'size'] as $a) {
+                        $_FILES['file_f'][$a][$k]['en'] = $files[$a][$owner][$k];
+                    }
+                    $post[$k] = ['en' => Content::get($owner, $k, 'en')];
+                    $use[$k] = $fd;
+                }
+            }
+            if (!$use) {
+                continue;
+            }
+            $_POST['f'] = $post;
+            $_POST['retr'] = [];
+            foreach (save_owner($owner, array_values($use)) as $m) {
+                $msgs[] = $m;
+            }
+        }
+        foreach (flash() as $m) {
+            $msgs[] = [$m[0] === 'err' ? 'warn' : $m[0], $m[1]];
+        }
+        $warn = array_values(array_unique(array_map(fn($m) => $m[1], array_filter($msgs, fn($m) => $m[0] !== 'ok'))));
+        echo json_encode(['ok' => true, 'warn' => $warn], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
 
     if ($act === 'save_group') {
         $owner = (string)$_POST['owner'];

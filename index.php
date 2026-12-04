@@ -54,4 +54,12 @@ if (!$route) {
 }
 
 [$view, $owner, $nav, $extra] = $route;
-echo render('layout', ['view' => $view, 'owner' => $owner, 'path' => $path, 'nav' => $nav] + $extra);
+
+// A signed-in admin sees the English site in edit mode (click a text or photo to change it).
+require APP . '/inline.php';
+$admin = inline_admin();
+if ($admin && Content::$lang === 'en' && ($_GET['edit'] ?? '') !== '0') {
+    Content::$edit = true;
+}
+$html = render('layout', ['view' => $view, 'owner' => $owner, 'path' => $path, 'nav' => $nav] + $extra);
+echo $admin ? inline_finish($html, $path) : $html;

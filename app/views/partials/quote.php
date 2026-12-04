@@ -15,5 +15,5 @@
       </div>
     </div>
   </div>
-  <div class="media dark"><img src="<?= e(media(hp('q_img'))) ?>" alt="Smiling patient at Selfie Smile" loading="lazy" style="object-position:50% 25%"></div>
+  <div class="media dark"><img src="<?= e(media(hp('q_img'))) ?>"<?= edimg('page:home', 'q_img') ?> alt="Smiling patient at Selfie Smile" loading="lazy" style="object-position:50% 25%"></div>
 </section>

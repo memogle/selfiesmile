@@ -12,13 +12,13 @@ $stay = Content::items('stay_items');
       <?php if ($feat && $item->get('flag')): ?><span class="from"><?= e($item->get('flag')) ?></span><?php endif; ?>
       <h1><?= e($item->get('title')) ?></h1>
       <?php if ($item->get('detail_intro')): ?><p class="lead"><?= e($item->get('detail_intro')) ?></p><?php endif; ?>
-      <div class="d-price"><b><?= e($item->raw('price')) ?></b><small><?= e(t('lbl_all_inclusive')) ?></small></div>
+      <div class="d-price"><b><?= e($item->shown('price')) ?></b><small><?= e(t('lbl_all_inclusive')) ?></small></div>
       <div class="ctas">
         <a class="btn btn-wa" href="<?= e(wa_for($item->get('title'))) ?>" target="_blank" rel="noopener"><?= wa_icon() ?><?= e(t('btn_ask')) ?></a>
         <a class="btn btn-ghost" href="<?= e(tel_link()) ?>"><?= icon('phone') ?><?= e(t('lbl_call')) ?></a>
       </div>
     </div>
-    <?php if ($img): ?><div class="detail-img media"><img src="<?= e(media($img)) ?>" alt="<?= e($item->get('title')) ?>"></div><?php endif; ?>
+    <?php if ($img): ?><div class="detail-img media"><img src="<?= e(media($img)) ?>"<?= edimg($item->owner(), 'detail_image') ?> alt="<?= e($item->get('title')) ?>"></div><?php endif; ?>
   </div>
 </section>
 

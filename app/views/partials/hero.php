@@ -19,7 +19,7 @@
     <div class="hero-gal">
       <div class="frame" id="heroFrame">
         <?php foreach ($slides as $i => $sl): ?>
-        <img<?= $i === 0 ? ' class="on"' : '' ?> src="<?= e(media($sl->raw('image'))) ?>" alt="<?= e($sl->get('alt')) ?>" width="900" height="1125"<?= $i ? ' loading="lazy"' : '' ?>>
+        <img<?= $i === 0 ? ' class="on"' : '' ?> src="<?= e(media($sl->raw('image'))) ?>"<?= edimg($sl->owner(), 'image') ?> alt="<?= e($sl->get('alt')) ?>" width="900" height="1125"<?= $i ? ' loading="lazy"' : '' ?>>
         <?php endforeach; ?>
         <?php if (count($slides) > 1): ?>
         <div class="gal-ctrl">

@@ -19,7 +19,7 @@ $others = array_slice(array_values(array_filter(Content::items('treatments'), fn
         <a class="btn btn-ghost" href="<?= e(tel_link()) ?>"><?= icon('phone') ?><?= e(t('lbl_call')) ?></a>
       </div>
     </div>
-    <?php if ($img): ?><div class="detail-img media"><img src="<?= e(media($img)) ?>" alt="<?= e($item->get('image_alt') ?: $item->get('title')) ?>"></div><?php endif; ?>
+    <?php if ($img): ?><div class="detail-img media"><img src="<?= e(media($img)) ?>"<?= edimg($item->owner(), $item->raw('detail_image') ? 'detail_image' : 'image') ?> alt="<?= e($item->get('image_alt') ?: $item->get('title')) ?>"></div><?php endif; ?>
   </div>
 </section>
 
